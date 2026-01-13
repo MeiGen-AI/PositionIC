@@ -56,9 +56,8 @@ class InferenceArgs:
     guidance: float = 4
     seed: int = 3407
     mask_type: str = None
-    #remove_bg: bool = True
 
-    rope_type: str = "uno"  #uno/flux  使用uno的rope还是3d rope
+    rope_type: str = "uno"  #uno/flux   2d/3d rope
     saved_dir: str = "None"
     dit_lora_path: str = "None"
 
@@ -70,10 +69,8 @@ class InferenceArgs:
     only_lora: bool = True
     concat_refs: bool = False
     lora_rank: int = 512
-    #data_resolution: int = 512
     pe: Literal['d', 'h', 'w', 'o'] = 'd'
-
-USE_BBOX_CROP = True    #使用新的裁剪方法，不拉伸，确保ref img为512x512
+  
 def main(args: InferenceArgs):
     accelerator = Accelerator()
 
@@ -124,7 +121,6 @@ def main(args: InferenceArgs):
                 img_bbox.append([0, 0, args.width, args.height])
                 continue
             if one_bbox[0]<=1.0:
-                #自适应bbox
                 mid_x = (one_bbox[0] + one_bbox[2])/2 * args.width
                 mid_y = (one_bbox[1] + one_bbox[3])/2 * args.height
                 bbox_width = (one_bbox[2] - one_bbox[0]) 
@@ -160,7 +156,6 @@ def main(args: InferenceArgs):
         #overlap
         overlap_info, fg_count = analyze_mask_overlap_gpu(img_bbox_mask, img_bbox_mask.device)
 
-        #prompt change
         prompt = data_dict["prompt"]
         print("Prompt:",prompt)
         image_gen, pure_img = pipeline(
@@ -179,12 +174,9 @@ def main(args: InferenceArgs):
             #overlap
             overlap={"overlap_info":overlap_info, "fg_count":fg_count},
         )
-        #if args.concat_refs:
-        #    image_gen = horizontal_concat([image_gen, *ref_imgs])
-
         os.makedirs(args.save_path, exist_ok=True)
         image_gen.save(os.path.join(args.save_path, f"{i}_{j}.png"))
-        #无框的图，用于metric
+
         os.makedirs(args.save_path + '_pure', exist_ok=True)
         pure_img.save(os.path.join(args.save_path + '_pure', f"{i}_{j}.png"))
 

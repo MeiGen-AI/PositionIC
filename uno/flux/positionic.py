@@ -67,7 +67,7 @@ class get_attn_mask(torch.nn.Module):
         ref_img_ids: Tensor | None = None,
         ref_img: Tensor | None = None,
 
-        fg_txt = None,
+        fg_txt = None,  # unused
 
         target_mask = None,  
         overlap = None,
@@ -127,10 +127,11 @@ class get_attn_mask(torch.nn.Module):
         b, img_len, _ = img.shape
 
         assert target_mask is not None
-        if fg_txt is None: #unsed
+        if fg_txt is None: #unused
             fg_txt = []
 
         
+        #generate mask
 
         ref_num = len(ref_img)
         fg_txt_num = len(fg_txt) 
@@ -157,9 +158,6 @@ class get_attn_mask(torch.nn.Module):
                 img = torch.cat(img_in, dim=1)  
                 ids = torch.cat(img_ids, dim=1)
 
-
-        
-        
         attn_len = [txt_len] * (fg_txt_num+1) + img_len_list
         mask_len = int(sum(attn_len))
         
@@ -167,13 +165,13 @@ class get_attn_mask(torch.nn.Module):
         attn_mask[:, :ref_start, :txt_len] = 1    #x=0 and y=0
         attn_mask[:, :txt_len, :ref_start] = 1
 
-        #对角线块都为1
+        #diagonal = 1
         start = txt_len
         for i in range(1, len(attn_len)):
             attn_mask[:, start:start + attn_len[i], start:start + attn_len[i]] = 1 
             start += attn_len[i]
 
-        #fg_txt与ref_img所对应的对角线块为1
+
         start_h = txt_len
         start_w = ref_start
         for i in range(1, len(txt_len_list)):
@@ -182,7 +180,7 @@ class get_attn_mask(torch.nn.Module):
             start_h += txt_len_list[i]
             start_w += img_len_list[i]
 
-        # fg_txt, ref_img 与对应bbox之间的mask
+        # mask between ref_img and target_object
         # ref_img -> bbox
         start_h = ref_start  
         start_w = txt_len * (fg_txt_num+1)
@@ -212,6 +210,7 @@ class get_attn_mask(torch.nn.Module):
             attn_mask[:, ref_start:mask_len, 0:txt_len] = 1
             attn_mask[:, 0:txt_len, ref_start:mask_len] = 1
 
+        #self.save_img(attn_mask,attn_len) # visualize attn mask
         attn_mask = torch.log(attn_mask + 1e-5)
         attn_mask = repeat(attn_mask, 'b d c->b h d c',h=24)
 

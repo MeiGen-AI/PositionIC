@@ -25,7 +25,6 @@ from .model import Flux
 from .modules.conditioner import HFEmbedder
 
 import random
-#ids差值用
 import torchvision.transforms.functional as TF
 
 def get_noise(
@@ -76,7 +75,7 @@ def prepare(
         if ref_img.shape[0] == 1 and bs > 1:
             ref_img = repeat(ref_img, "1 ... -> bs ...", bs=bs)
         ref_img_ids = torch.zeros(ref_h // 2, ref_w // 2, 3)
-        # img id分别在宽高偏移各自最大值
+
         h_offset = h // 2 if pe in {'d', 'h'} else 0
         w_offset = w // 2 if pe in {'d', 'w'} else 0
         ref_img_ids[..., 1] = ref_img_ids[..., 1] + torch.arange(ref_h // 2)[:, None] + h_offset
@@ -119,12 +118,12 @@ def prepare_multi_ip(
     clip: HFEmbedder,
     img: Tensor,
     prompt: str | list[str],
-    ref_imgs: list[Tensor] | None = None,          #[[b1,b2], [b1,b2], [b1,b2], ......] 按参考图来分
+    ref_imgs: list[Tensor] | None = None,          #[[b1,b2], [b1,b2], [b1,b2], ......] 
     pe: Literal['d', 'h', 'w', 'o'] = 'd',
 
     #PositinIC
     img_bboxes: list[list[int]] | None = None,   # [[0,0,1,1], [2,2,4,4]]  
-    rope_type = 'uno', #用uno的rope还是flux的
+    rope_type = 'uno', 
 ) -> dict[str, Tensor]:
     assert pe in ['d', 'h', 'w', 'o']
     bs, c, h, w = img.shape
@@ -151,7 +150,6 @@ def prepare_multi_ip(
         if ref_img.shape[0] == 1 and bs > 1:
             ref_img = repeat(ref_img, "1 ... -> bs ...", bs=bs)
         ref_img_ids1 = torch.zeros(ref_h1 // 2, ref_w1 // 2, 3)
-        # img id分别在宽高偏移各自最大值
         if rope_type == 'uno':
             h_offset = pe_shift_h if pe in {'d', 'h'} else 0
             w_offset = pe_shift_w if pe in {'d', 'w'} else 0
@@ -170,7 +168,7 @@ def prepare_multi_ip(
         ref_img_ids.append(ref_img_ids1)
         ref_imgs_list.append(ref_img)
 
-        # 更新pe shift
+        # update pe shift
         pe_shift_h += ref_h1 // 2
         pe_shift_w += ref_w1 // 2
 
@@ -239,12 +237,7 @@ def denoise(
     ref_img: Tensor=None,
     ref_img_ids: Tensor=None,
 
-    fourier_embedding: Tensor = None,
-    center_point: Tensor = None,
-    fg_txt = None,
     target_mask = None,
-
-    #overlap
     overlap = None,
 ):
     i = 0

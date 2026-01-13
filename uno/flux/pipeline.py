@@ -43,22 +43,9 @@ from uno.utils.image_utils import concat_images, draw_rectangle
 
 
 def find_nearest_scale(image_h, image_w, predefined_scales):
-    """
-    根据图片的高度和宽度，找到最近的预定义尺度。
-
-    :param image_h: 图片的高度
-    :param image_w: 图片的宽度
-    :param predefined_scales: 预定义尺度列表 [(h1, w1), (h2, w2), ...]
-    :return: 最近的预定义尺度 (h, w)
-    """
-    # 计算输入图片的长宽比
     image_ratio = image_h / image_w
-
-    # 初始化变量以存储最小差异和最近的尺度
     min_diff = float('inf')
     nearest_scale = None
-
-    # 遍历所有预定义尺度，找到与输入图片长宽比最接近的尺度
     for scale_h, scale_w in predefined_scales:
         predefined_ratio = scale_h / scale_w
         diff = abs(predefined_ratio - image_ratio)
@@ -70,38 +57,30 @@ def find_nearest_scale(image_h, image_w, predefined_scales):
     return nearest_scale
 
 def preprocess_ref(raw_image: Image.Image, long_size: int = 512, bbox: list[int] = None):
-    # 获取原始图像的宽度和高度
     image_w, image_h = raw_image.size
-
-    # 计算长边和短边
     if image_w >= image_h:
         new_w = long_size
         new_h = int((long_size / image_w) * image_h)
     else:
         new_h = long_size
         new_w = int((long_size / image_h) * image_w)
-
-    # 按新的宽高进行等比例缩放
     raw_image = raw_image.resize((new_w, new_h), resample=Image.LANCZOS)
 
-    #new
+    
     bbox[0], bbox[2] = float(bbox[0]) / image_w * new_w, float(bbox[2]) / image_w * new_w
     bbox[1], bbox[3] = float(bbox[1]) / image_h * new_h, float(bbox[3]) / image_h * new_h
 
     target_w = new_w // 16 * 16
     target_h = new_h // 16 * 16
 
-    # 计算裁剪的起始坐标以实现中心裁剪
     left = (new_w - target_w) // 2
     top = (new_h - target_h) // 2
     right = left + target_w
     bottom = top + target_h
 
-    # 进行中心裁剪
     raw_image = raw_image.crop((left, top, right, bottom))
     bbox = [max(bbox[0]-left,0), max(bbox[1]-top,0), min(bbox[2] - left, right - left), min(bbox[3] - top, bottom - top), ]
 
-    # 转换为 RGB 模式
     raw_image = raw_image.convert("RGB")
     return raw_image, [int(x) for x in bbox]
 
@@ -200,7 +179,6 @@ class UNOPipeline:
         guidance: float = 4,
         num_steps: int = 50,
         seed: int = 123456789,
-        #overlap = None,
         **kwargs
     ):
         width = 16 * (width // 16)
@@ -217,7 +195,6 @@ class UNOPipeline:
                 guidance,
                 num_steps,
                 seed,
-                #overlap=overlap,
                 **kwargs
             )
 

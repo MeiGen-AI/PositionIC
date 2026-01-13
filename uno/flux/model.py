@@ -37,18 +37,6 @@ class FluxParams:
     qkv_bias: bool
     guidance_embed: bool
 
-    #fourier_concat_at: str
-
-class extra_module(nn.Module):
-    def __init__(self):
-        super().__init__()
-        #self.adapter = nn.Linear(3072 + 32, 3072)       #for txt concat
-        self.adapter = None
-        
-        self.ref_embedding = None#nn.Embedding(1, 3072)        #for type embedding
-        self.bbox_embedding = None# nn.Embedding(1, 3072)        #for type embedding
-
-
 class Flux(nn.Module):
     """
     Transformer model for flow matching on sequences.
@@ -181,7 +169,7 @@ class Flux(nn.Module):
         ref_img: Tensor | None = None, 
         ref_img_ids: Tensor | None = None, 
 
-        target_mask = None,  # [16, 1, 32, 32]  
+        target_mask = None,  
         overlap = None,
     ) -> Tensor:
         if img.ndim != 3 or txt.ndim != 3:

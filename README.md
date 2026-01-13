@@ -81,7 +81,7 @@ Run inference using `inference.sh` or execute directly:
 ```bash
 python inference.py \
     --eval_json_path ./assert/test.json \
-    --dit_lora_path "YOUR_LORA_PATH" \
+    --dit_lora_path "ScottHan/PositionIC" \
     --saved_dir "./samples" \
     --width 1024 \
     --height 1024 \

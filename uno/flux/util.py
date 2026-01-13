@@ -181,6 +181,16 @@ def load_flow_model_only_lora(          # for inference
     ):
         ckpt_path = hf_hub_download(configs[name].repo_id, configs[name].repo_flow.replace("sft", "safetensors"))
     
+    if hf_download:
+        import traceback
+        try:
+            lora_ckpt_path = hf_hub_download("ScottHan/PositionIC", "dit_lora.safetensors")
+        except Exception as e:
+            traceback.print_exc()
+            lora_ckpt_path = os.environ.get("LORA", None)
+    else:
+        lora_ckpt_path = os.environ.get("LORA", None)
+
 
     with torch.device("meta" if ckpt_path is not None else device):
         model = Flux(configs[name].params, args=args)

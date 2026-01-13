@@ -20,7 +20,6 @@ import math
 
 from PIL import Image
 import numpy as np
-from .math_util import make_heatmap
 
 def attention(q: Tensor, k: Tensor, v: Tensor, pe: Tensor, attn_mask: Tensor = None, save_img: bool = False) -> Tensor:
     q, k = apply_rope(q, k, pe)
