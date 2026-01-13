@@ -1,0 +1,209 @@
+[
+    {
+        "img": [
+            "./assets/ref_imgs/castle.png",
+            "./assets/ref_imgs/character1.png",
+            "./assets/ref_imgs/character3.png",
+            "./assets/ref_imgs/fox1.png"
+        ],
+        "ref_img": [
+            "./assets/ref_imgs/castle.png",
+            "./assets/ref_imgs/character1.png",
+            "./assets/ref_imgs/character3.png",
+            "./assets/ref_imgs/fox1.png"
+        ],
+        "prompt": "A majestic castle situated on a misty hill is the backdrop as two objects and a fox are looking towards it, with autumn leaves scattered on the ground.",
+        "img_bbox": [
+            [
+                0.1,
+                0.1,
+                0.6,
+                0.553125
+            ],
+            [
+                0.4,
+                0.55,
+                0.6714285714285715,
+                0.8500000000000001
+            ],
+            [
+                0.7,
+                0.5,
+                0.9084415584415584,
+                0.8
+            ],
+            [
+                0.2,
+                0.5,
+                0.38,
+                0.66453125
+            ]
+        ]
+    },
+    {
+        "img": [
+            "./assets/ref_imgs/character2.png",
+            "./assets/ref_imgs/fox1.png"
+        ],
+        "ref_img": [
+            "./assets/ref_imgs/character2.png",
+            "./assets/ref_imgs/fox1.png"
+        ],
+        "prompt": "A curious fox is near a object sitting on a stone bench in a peaceful, overgrown garden, lit by dappled afternoon light.",
+        "img_bbox": [
+            [
+                0.55,
+                0.45,
+                0.9293103448275862,
+                0.95
+            ],
+            [
+                0.3,
+                0.4,
+                0.55,
+                0.628515625
+            ]
+        ]
+    },
+    {
+        "img": [
+            "./assets/ref_imgs/castle.png",
+            "./assets/ref_imgs/character1.png",
+            "./assets/ref_imgs/character2.png",
+            "./assets/ref_imgs/fox1.png"
+        ],
+        "ref_img": [
+            "./assets/ref_imgs/castle.png",
+            "./assets/ref_imgs/character1.png",
+            "./assets/ref_imgs/character2.png",
+            "./assets/ref_imgs/fox1.png"
+        ],
+        "prompt": "A castle wall is the backdrop for two objects and a fox sitting on the grass, enjoying a summer picnic with clear skies above.",
+        "img_bbox": [
+            [
+                0.4,
+                0.1,
+                0.8,
+                0.4625
+            ],
+            [
+                0.35,
+                0.52,
+                0.6666666666666666,
+                0.87
+            ],
+            [
+                0.6,
+                0.6,
+                0.8275862068965517,
+                0.8999999999999999
+            ],
+            [
+                0.15,
+                0.5,
+                0.32999999999999996,
+                0.66453125
+            ]
+        ]
+    },
+    {
+        "img": [
+            "./assets/ref_imgs/supercar.png",
+            "./assets/ref_imgs/labubu.png"
+        ],
+        "ref_img": [
+            "./assets/ref_imgs/supercar.png",
+            "./assets/ref_imgs/labubu.png"
+        ],
+        "prompt": "the object sit on the object on the road",
+        "img_bbox": [
+            [
+                0.1,
+                0.45,
+                0.9,
+                0.778125
+            ],
+            [
+                0.3,
+                0.4,
+                0.419140625,
+                0.6000000000000001
+            ]
+        ]
+    },
+    {
+        "img": [
+            "./assets/ref_imgs/labubu.png",
+            "./assets/ref_imgs/supercar.png"
+        ],
+        "ref_img": [
+            "./assets/ref_imgs/labubu.png",
+            "./assets/ref_imgs/supercar.png"
+        ],
+        "prompt": "two objects on the road",
+        "img_bbox": [
+            [
+                0.25,
+                0.35,
+                0.4048828125,
+                0.61
+            ],
+            [
+                0.1,
+                0.45,
+                0.9,
+                0.778125
+            ]
+        ]
+    },
+    {
+        "img": [
+            "./assets/ref_imgs/labubu.png",
+            "./assets/ref_imgs/supercar.png"
+        ],
+        "ref_img": [
+            "./assets/ref_imgs/labubu.png",
+            "./assets/ref_imgs/supercar.png"
+        ],
+        "prompt": "two objects on the road on rainy day",
+        "img_bbox": [
+            [
+                0.25,
+                0.35,
+                0.4048828125,
+                0.61
+            ],
+            [
+                0.1,
+                0.45,
+                0.9,
+                0.778125
+            ]
+        ]
+    },
+    {
+        "img": [
+            "./assets/ref_imgs/labubu.png",
+            "./assets/ref_imgs/supercar.png"
+        ],
+        "ref_img": [
+            "./assets/ref_imgs/labubu.png",
+            "./assets/ref_imgs/supercar.png"
+        ],
+        "prompt": "two objects on the road on the mars",
+        "img_bbox": [
+            [
+                0.25,
+                0.35,
+                0.4048828125,
+                0.61
+            ],
+            [
+                0.1,
+                0.45,
+                0.9,
+                0.778125
+            ]
+        ]
+    }
+]
