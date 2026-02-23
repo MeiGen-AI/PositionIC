@@ -1,5 +1,5 @@
 <h3 align="center">
-    PositionIC: Unified Position and Identity Consistency for Image Customization
+    [CVPR2026] PositionIC: Unified Position and Identity Consistency for Image Customization
 </h3>
 
 <p align="center">
